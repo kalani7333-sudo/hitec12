@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hi-Tec Computers and Mobile</title>
+    <style>
+        :root {
+            --primary: #0062ff;
+            --secondary: #25D366;
+            --dark: #1a1a1a;
+            --text-light: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f0f2f5;
+        }
+
+        /* Background Image Logic */
+        body::before {
+            content: "";
+            background-image: url('bg.png'); /* ඔබේ පසුබිම් රූපයේ නම */
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            opacity: 0.3; /* 40% පෙනෙන ප්‍රමාණය */
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(0, 98, 255, 0.9);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h2.main-head {
+            background: var(--dark);
+            color: gold;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 50px;
+            text-transform: uppercase;
+        }
+
+        h3.brand-head {
+            color: var(--primary);
+            border-left: 5px solid var(--primary);
+            padding-left: 15px;
+            margin: 30px 0 20px;
+            background: rgba(255,255,255,0.7);
+        }
+
+        /* Grid System */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            color: #d35400;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .specs {
+            text-align: left;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #444;
+        }
+
+        .buy-btn {
+            background: var(--secondary);
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            background: #128c7e;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Input Box Styling */
+        .check-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid var(--primary);
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .check-btn {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Hi-Tec Computers and Mobile</h1>
+    <p>විශ්වාසනීය තාක්ෂණික සහකරු</p>
+</header>
+
+<div class="container">
+
+    <h2 class="main-head">Smart Mobile</h2>
+    
+    <h3 class="brand-head">1. Samsung</h3>
+    <div class="product-grid">
+        <script>
+            const samsungItems = [
+                { id: "A1", name: "Samsung Galaxy A07", price: "34,900/-", spec: "64GB, Ram 4GB, 50MP Camera, 5000mAh" },
+                { id: "A2", name: "Samsung Galaxy A06 4G", price: "43,900/-", spec: "128GB, Ram 6GB, 50MP Camera, 5000mAh" },
+                { id: "A3", name: "Samsung Galaxy F06 5G", price: "53,900/-", spec: "128GB, Ram 4GB, 50MP Camera, 5000mAh" },
+                { id: "A4", name: "Samsung M17 5G", price: "65,900/-", spec: "128GB, Ram 6GB, Triple 50MP, 5000mAh" },
+                { id: "A5", name: "Samsung Galaxy A26 5G", price: "95,900/-", spec: "128GB, Ram 8GB, Triple 50MP, 5000mAh" },
+                { id: "A6", name: "Samsung Galaxy Tab A11", price: "61,900/-", spec: "64GB, Ram 4GB, 8MP Camera, 5100mAh" },
+                { id: "A7", name: "Samsung Galaxy Tab A9 Plus 5G", price: "108,900/-", spec: "64GB, Ram 4GB, 8MP Camera, 7040mAh" },
+                { id: "A8", name: "Samsung Galaxy Tab S10FE 5G", price: "245,900/-", spec: "128GB, Ram 8GB, 13MP 4K, 8000mAh" }
+            ];
+
+            samsungItems.forEach(item => {
+                document.write(`
+                    <div class="product-card">
+                        <img src="${item.id}.jpg" alt="${item.name}">
+                        <h4>${item.name}</h4>
+                        <p class="price">Rs. ${item.price}</p>
+                        <div class="specs">${item.spec}<br>One Year Warranty</div>
+                        <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%20${item.name}" class="buy-btn">Buy Now</a>
+                    </div>
+                `);
+            });
+        </script>
+    </div>
+
+    <h3 class="brand-head">2. Vivo</h3>
+    <div class="product-grid">
+        <script>
+            const vivoItems = [
+                { id: "V1", name: "Vivo Y04", price: "32,900/-", spec: "64GB, Ram 4GB, Dual 13MP, 5500mAh" },
+                { id: "V2", name: "Vivo Y16 4G", price: "43,900/-", spec: "64GB, Ram 4GB, 13MP, 5000mAh" },
+                { id: "V3", name: "Vivo Y21d", price: "51,900/-", spec: "128GB, Ram 6GB, 50MP, 6500mAh" },
+                { id: "V4", name: "ViVo Y29T 5G", price: "58,900/-", spec: "128GB, Ram 4GB, Dual 50MP, 6000mAh" },
+                { id: "V5", name: "Vivo Y31 5G", price: "81,900/-", spec: "256GB, Ram 8GB, Dual 50MP, 6500mAh" }
+            ];
+
+            vivoItems.forEach(item => {
+                document.write(`
+                    <div class="product-card">
+                        <img src="${item.id}.jpg" alt="${item.name}">
+                        <h4>${item.name}</h4>
+                        <p class="price">Rs. ${item.price}</p>
+                        <div class="specs">${item.spec}<br>One Year Warranty</div>
+                        <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%20${item.name}" class="buy-btn">Buy Now</a>
+                    </div>
+                `);
+            });
+        </script>
+    </div>
+
+    <h3 class="brand-head">3. Tecno Smart Mobile</h3>
+    <div class="product-grid">
+        <script>
+            const tecnoItems = [
+                { id: "T1", name: "Tecno Spark 40c", price: "31,900/-", spec: "128GB, Ram 4GB, 13MP, 6000mAh" },
+                { id: "T2", name: "Tecno Spark 30c 4G", price: "32,900/-", spec: "128GB, Ram 6GB, 50MP, 5000mAh" },
+                { id: "T3", name: "Tecno Spark 40 Pro Plus", price: "69,900/-", spec: "128GB, Ram 8GB, 50MP, 5200mAh" }
+            ];
+
+            tecnoItems.forEach(item => {
+                document.write(`
+                    <div class="product-card">
+                        <img src="${item.id}.jpg" alt="${item.name}">
+                        <h4>${item.name}</h4>
+                        <p class="price">Rs. ${item.price}</p>
+                        <div class="specs">${item.spec}<br>One Year Warranty</div>
+                        <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%20${item.name}" class="buy-btn">Buy Now</a>
+                    </div>
+                `);
+            });
+        </script>
+    </div>
+
+    <h2 class="main-head">Computers</h2>
+    <h3 class="brand-head">1. PCs</h3>
+    <div class="product-grid">
+        <div class="product-card">
+            <img src="PC1.jpg" alt="Samsung i3">
+            <h4>Samsung i3 3rd Gen Desktop Full Set</h4>
+            <p class="price">Rs. 26,900/-</p>
+            <div class="specs">500GB HDD, 4GB RAM, 19" Monitor & Accessories, 1 Year Service Warranty</div>
+            <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%20Samsung%20i3%20PC" class="buy-btn">Buy Now</a>
+        </div>
+        <div class="product-card">
+            <img src="PC2.png" alt="Samsung i5">
+            <h4>Samsung i5 3rd Gen Desktop Full Set</h4>
+            <p class="price">Rs. 28,900/-</p>
+            <div class="specs">500GB HDD, 4GB RAM, Windows 10 Pro, 19" Monitor, 1 Year Service Warranty</div>
+            <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%20Samsung%20i5%203rd%20PC" class="buy-btn">Buy Now</a>
+        </div>
+        <div class="product-card">
+            <img src="PC3.jpg" alt="Samsung i5 6th">
+            <h4>Samsung i5 6th Gen Desktop Full Set</h4>
+            <p class="price">Rs. 38,900/-</p>
+            <div class="specs">500GB HDD, 4GB RAM, Windows 10 Pro, 19" Monitor, 1 Year Service Warranty</div>
+            <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%20Samsung%20i5%206th%20PC" class="buy-btn">Buy Now</a>
+        </div>
+    </div>
+
+    <h3 class="brand-head">2. Laptop (Used)</h3>
+    <div class="product-grid">
+        <div class="product-card">
+            <img src="LP1.png" alt="Chromebook">
+            <h4>Chromebook Laptop 4th Gen</h4>
+            <p class="price">Rs. 22,900/-</p>
+            <div class="specs">16GB HDD, 4GB RAM, Chrome OS, 2 Month Warranty</div>
+            <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%20Chromebook" class="buy-btn">Buy Now</a>
+        </div>
+        <div class="product-card">
+            <img src="LP2.png" alt="HP Probook">
+            <h4>HP Probook G1 Core i3 5th</h4>
+            <p class="price">Rs. 51,900/-</p>
+            <div class="specs">12" Screen, 128GB NVME, 4GB RAM, Windows 10 Pro, 2 Month Warranty</div>
+            <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%20HP%20Probook" class="buy-btn">Buy Now</a>
+        </div>
+        <div class="product-card">
+            <img src="LP3.png" alt="Dell Latitude">
+            <h4>Dell Latitude E5470 i5 6th</h4>
+            <p class="price">Rs. 75,900/-</p>
+            <div class="specs">14" Screen, 256GB NVME, 8GB RAM, Windows 10 Pro, 2 Month Warranty</div>
+            <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%20Dell%20i5%208GB" class="buy-btn">Buy Now</a>
+        </div>
+        <div class="product-card">
+            <img src="LP4.png" alt="Dell Latitude 16GB">
+            <h4>Dell E5470 Core i5 6th (16GB)</h4>
+            <p class="price">Rs. 87,900/-</p>
+            <div class="specs">14" Screen, 256GB NVME, 16GB RAM, Windows 10 Pro, 2 Month Warranty</div>
+            <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%20Dell%20i5%2016GB" class="buy-btn">Buy Now</a>
+        </div>
+    </div>
+
+    <h2 class="main-head">Mobile Accessories</h2>
+    <div class="product-grid">
+        <div class="product-card">
+            <img src="ACC1.jpg" alt="Power Bank">
+            <h4>Power Bank 10000mAh</h4>
+            <p class="price">Rs. 3,250/-</p>
+            <div class="specs">Fast Charge, 6 Month Warranty</div>
+            <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%2010000mAh%20Powerbank" class="buy-btn">Buy Now</a>
+</div>
+ <div class="product-card">
+            <img src="AC20.jpg" alt="Power Bank">
+            <h4>Power Bank 20000mAh</h4>
+            <p class="price">Rs. 4,290/-</p>
+            <div class="specs">Fast Charge, 6 Month Warranty</div>
+            <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%2020000mAh%20Powerbank" class="buy-btn">Buy Now</a>
+</div>
+ <div class="product-card">
+            <img src="AC40.jpg" alt="Power Bank">
+            <h4>Power Bank 20000mAh</h4>
+            <p class="price">Rs. 6,590/-</p>
+            <div class="specs">Fast Charge, 6 Month Warranty</div>
+            <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%2040000mAh%20Powerbank" class="buy-btn">Buy Now</a>
+        </div>
+        <div class="product-card">
+            <img src="ACC2.jpg" alt="Charger">
+            <h4>Original Charger 18W</h4>
+            <p class="price">Rs. 1,290/-</p>
+            <div class="specs">Samsung/Universal, 6 Month Warranty</div>
+            <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%2018W%20Charger" class="buy-btn">Buy Now</a>
+  </div>
+        <div class="product-card">
+            <img src="ACC3.jpg" alt="Charger">
+            <h4>Original Charger 25W</h4>
+            <p class="price">Rs. 1,990/-</p>
+            <div class="specs">Samsung/Universal, 6 Month Warranty</div>
+            <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%2025W%20Charger" class="buy-btn">Buy Now</a>
+       
+</div>
+        <div class="product-card">
+            <img src="ACC4.jpg" alt="Pods">
+            <h4>Bluetooth Single Pods</h4>
+            <p class="price">Rs. 2,490/-</p>
+            <div class="specs">High Quality Sound, 6 Month Warranty</div>
+            <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%20Bluetooth%20Pods" class="buy-btn">Buy Now</a>
+ </div>
+        <div class="product-card">
+            <img src="ACC5.jpg" alt="Pods">
+            <h4>Bluetooth Pods</h4>
+            <p class="price">Rs. 3,990/-</p>
+            <div class="specs">High Quality Sound, 6 Month Warranty</div>
+            <a href="https://wa.me/94711464114?text=I%20want%20to%20buy%20Bluetooth%20Pods" class="buy-btn">Buy Now</a>
+        </div>
+    </div>
+
+    <h2 class="main-head">Repair & Parts</h2>
+    <div class="product-grid">
+        <div class="check-box">
+            <h4>Display Replacement</h4>
+            <input type="text" id="dispModel" placeholder="Phone Model එක ඇතුලත් කරන්න">
+            <button class="check-btn" onclick="sendWA('Display', 'dispModel')">Check Now</button>
+        </div>
+        <div class="check-box">
+            <h4>Battery Replacement</h4>
+            <input type="text" id="battModel" placeholder="Phone Model එක ඇතුලත් කරන්න">
+            <button class="check-btn" onclick="sendWA('Battery', 'battModel')">Check Now</button>
+        </div>
+        <div class="check-box">
+            <h4>Charging Port / Plax</h4>
+            <input type="text" id="charModel" placeholder="Phone Model එක ඇතුලත් කරන්න">
+            <button class="check-btn" onclick="sendWA('Charging Plax', 'charModel')">Check Now</button>
+        </div>
+        <div class="check-box">
+            <h4>Tempered & Back Cover</h4>
+            <input type="text" id="covModel" placeholder="Phone Model එක ඇතුලත් කරන්න">
+            <button class="check-btn" onclick="sendWA('Cover/Glass', 'covModel')">Check Now</button>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2025 Hitec Computers and Mobile. All Rights Reserved.</p>
+</footer>
+
+<script>
+    function sendWA(service, inputId) {
+        const model = document.getElementById(inputId).value;
+        const phone = "94711464114"; // ඔබේ WhatsApp අංකය මෙතනට දාන්න
+        if(model === "") {
+            alert("කරුණාකර Model එක ඇතුලත් කරන්න!");
+        } else {
+            window.open(`https://wa.me/${phone}?text=I%20want%20to%20check%20${service}%20for%20${model}`, '_blank');
+        }
+    }
+</script>
+
+</body>
+</html>
